@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="currencies">
+        <item>Real</item>
+        <item>Dólar</item>
+        <item>Euro</item>
+        <item>Libra</item>
+        <item>Yen</item>
+    </string-array>
+</resources>
