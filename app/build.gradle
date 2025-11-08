@@ -1,5 +1,7 @@
 plugins {
     alias(libs.plugins.android.application)
+    // Add the Google services Gradle plugin
+    alias(libs.plugins.google.gms.google.services)
 }
 
 android {
@@ -10,12 +12,13 @@ android {
 
     defaultConfig {
         applicationId "com.vieir4ndo.cambiocalc"
-        minSdk 34
+        minSdk 26
         targetSdk 36
         versionCode 1
         versionName "1.0"
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+        resConfigs "es"
     }
 
     buildTypes {
@@ -38,4 +41,11 @@ dependencies {
     testImplementation libs.junit
     androidTestImplementation libs.ext.junit
     androidTestImplementation libs.espresso.core
+
+    // Import the Firebase BoM
+    implementation platform(libs.firebase.bom)
+    // Firebase Auth
+    implementation libs.firebase.auth
+    // https://github.com/firebase/FirebaseUI-Android/tree/master/auth
+    implementation 'com.firebaseui:firebase-ui-auth:9.0.0'
 }
