@@ -27,6 +27,7 @@ import com.vieir4ndo.cambiocalc.models.CambioResponse;
 import com.vieir4ndo.cambiocalc.models.CambioViewModel;
 import com.vieir4ndo.cambiocalc.services.CambioRESTAPIService;
 
+import java.util.List;
 import java.util.Objects;
 
 import retrofit2.Call;
@@ -41,6 +42,7 @@ public class HomeActivity extends AppCompatActivity {
     private CambioRESTAPIService apiService;
     CambioViewModel cambioViewModel;
     private DatabaseReference mDatabase;
+    private List<Cambio> mCachedCambios;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -60,6 +62,7 @@ public class HomeActivity extends AppCompatActivity {
         apiService = retrofit.create(CambioRESTAPIService.class);
 
         cambioViewModel = new ViewModelProvider(this).get(CambioViewModel.class);
+        cambioViewModel.getAllCambios().observe(this, cambios -> mCachedCambios = cambios);
 
         mDatabase = FirebaseDatabase.getInstance("https://cambio-calc-default-rtdb.europe-west1.firebasedatabase.app").getReference();
     }
@@ -121,9 +124,7 @@ public class HomeActivity extends AppCompatActivity {
             return;
         }
 
-        var cambios = cambioViewModel.getAllCambios();
-
-        if (cambios == null){
+        if (mCachedCambios == null || mCachedCambios.isEmpty()) {
             Toast.makeText(this, "No hay datos de cambio disponibles. Por favor, actualice los datos.", Toast.LENGTH_SHORT).show();
             return;
         }
@@ -131,7 +132,7 @@ public class HomeActivity extends AppCompatActivity {
         double targetValue = Double.parseDouble(etTargetValue.getText().toString());
         double taxes = etTaxes.getText().toString().isEmpty() ? 0.0 : Double.parseDouble(etTaxes.getText().toString());
 
-        cambios.getValue().stream()
+        mCachedCambios.stream()
                 .filter(cambio -> cambio.getFromCurrency().equals(fromCurrency) && cambio.getToCurrency().equals(toCurrency))
                 .findFirst()
                 .ifPresentOrElse(cambio -> {
