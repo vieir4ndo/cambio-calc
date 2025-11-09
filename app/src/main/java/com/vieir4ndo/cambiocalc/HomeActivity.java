@@ -11,9 +11,12 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
+import androidx.lifecycle.ViewModelProvider;
 
 import com.firebase.ui.auth.AuthUI;
 import com.vieir4ndo.cambiocalc.models.Cambio;
+import com.vieir4ndo.cambiocalc.models.CambioResponse;
+import com.vieir4ndo.cambiocalc.models.CambioViewModel;
 import com.vieir4ndo.cambiocalc.services.CambioRESTAPIService;
 
 import retrofit2.Call;
@@ -26,6 +29,8 @@ public class HomeActivity extends AppCompatActivity {
     public final static String LOG_TAG = "Vieir4ndo";
     public static final String API_BASE_URL = "https://economia.awesomeapi.com.br/json/";
     private CambioRESTAPIService apiService;
+    CambioViewModel cambioViewModel;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -42,6 +47,8 @@ public class HomeActivity extends AppCompatActivity {
                 .build();
 
         apiService = retrofit.create(CambioRESTAPIService.class);
+
+        cambioViewModel = new ViewModelProvider(this).get(CambioViewModel.class);
     }
 
     public void onSignOutClick() {
@@ -59,6 +66,7 @@ public class HomeActivity extends AppCompatActivity {
 
     public boolean onOptionsItemSelected(@NonNull MenuItem item) {
         if (item.getItemId() == R.id.opcUpdateData) {
+            updateData();
             return true;
         }
 
@@ -71,21 +79,40 @@ public class HomeActivity extends AppCompatActivity {
     }
 
     public void getCambio(View v) {
-        Call<Cambio> call_async = apiService.getCambio();
 
-        call_async.enqueue(new Callback<Cambio>() {
+    }
+
+    private void updateData(){
+
+        cambioViewModel.deleteAll();
+
+        Call<CambioResponse> call_async = apiService.getCambio();
+
+        call_async.enqueue(new Callback<>() {
             @Override
-            public void onResponse(Call<Cambio> call, Response<Cambio> response) {
-                Cambio cambio = response.body();
+            public void onResponse(Call<CambioResponse> call, Response<CambioResponse> response) {
+                CambioResponse cambio = response.body();
                 if (cambio != null) {
                     Log.i(LOG_TAG, cambio.toString());
+                    cambioViewModel.insert(Cambio.fromCambioItemResponse(cambio.getUSDBRL()));
+                    cambioViewModel.insert(Cambio.fromCambioItemResponse(cambio.getUSDEUR()));
+                    cambioViewModel.insert(Cambio.fromCambioItemResponse(cambio.getUSDGBP()));
+                    cambioViewModel.insert(Cambio.fromCambioItemResponse(cambio.getBRLUSD()));
+                    cambioViewModel.insert(Cambio.fromCambioItemResponse(cambio.getBRLEUR()));
+                    cambioViewModel.insert(Cambio.fromCambioItemResponse(cambio.getBRLGBP()));
+                    cambioViewModel.insert(Cambio.fromCambioItemResponse(cambio.getEURUSD()));
+                    cambioViewModel.insert(Cambio.fromCambioItemResponse(cambio.getEURBRL()));
+                    cambioViewModel.insert(Cambio.fromCambioItemResponse(cambio.getEURGBP()));
+                    cambioViewModel.insert(Cambio.fromCambioItemResponse(cambio.getGBPEUR()));
+                    cambioViewModel.insert(Cambio.fromCambioItemResponse(cambio.getGBPUSD()));
+                    cambioViewModel.insert(Cambio.fromCambioItemResponse(cambio.getGBPBRL()));
                 } else {
                     Log.i(LOG_TAG, "ERROR: No se ha recibido ningún dato de cambio.");
                 }
             }
 
             @Override
-            public void onFailure(Call<Cambio> call, Throwable t) {
+            public void onFailure(Call<CambioResponse> call, Throwable t) {
                 Log.e(LOG_TAG, t.getMessage(), t);
             }
         });

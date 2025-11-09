@@ -54,4 +54,9 @@ dependencies {
     implementation libs.gson
     implementation libs.logging.interceptor
     implementation libs.javax.annotation
+    implementation libs.roomCommon
+    annotationProcessor libs.roomCompiler
+    implementation libs.roomRuntime
+    implementation libs.androidx.lifecycle.viewmodel
+    implementation libs.androidx.lifecycle.livedata
 }

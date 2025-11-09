@@ -5,7 +5,7 @@ import com.google.gson.annotations.SerializedName;
 
 import javax.annotation.Generated;
 @Generated("jsonschema2pojo")
-public class CambioItem {
+public class CambioItemResponse {
 
     @SerializedName("code")
     @Expose
@@ -36,7 +36,7 @@ public class CambioItem {
     private String ask;
     @SerializedName("timestamp")
     @Expose
-    private String timestamp;
+    private long timestamp;
     @SerializedName("create_date")
     @Expose
     private String createDate;
@@ -113,11 +113,11 @@ public class CambioItem {
         this.ask = ask;
     }
 
-    public String getTimestamp() {
+    public long getTimestamp() {
         return timestamp;
     }
 
-    public void setTimestamp(String timestamp) {
+    public void setTimestamp(long timestamp) {
         this.timestamp = timestamp;
     }
 
@@ -132,7 +132,7 @@ public class CambioItem {
     @Override
     public String toString() {
         StringBuilder sb = new StringBuilder();
-        sb.append(CambioItem.class.getName()).append('@').append(Integer.toHexString(System.identityHashCode(this))).append('[');
+        sb.append(CambioItemResponse.class.getName()).append('@').append(Integer.toHexString(System.identityHashCode(this))).append('[');
         sb.append("code");
         sb.append('=');
         sb.append(((this.code == null)?"<null>":this.code));
@@ -171,7 +171,7 @@ public class CambioItem {
         sb.append(',');
         sb.append("timestamp");
         sb.append('=');
-        sb.append(((this.timestamp == null)?"<null>":this.timestamp));
+        sb.append(((this.timestamp == 0)?"<null>":this.timestamp));
         sb.append(',');
         sb.append("createDate");
         sb.append('=');
