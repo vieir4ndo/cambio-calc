@@ -27,4 +27,7 @@
     <string name="tvTotalInTaxesPlaceHolder">Total en tasas:</string>
     <string name="tvExchangeRatePlaceHolder">1 USD = 5.45 BRL</string>
     <string name="tvDatePlaceHolder">14/11/2025 10:30</string>
+    <string name="menuRefreshData">Refrescar datos</string>
+    <string name="menuExchangeHistory">Historial de Cambio</string>
+    <string name="menuLogout">Salir</string>
 </resources>
