@@ -15,7 +15,6 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
-import androidx.lifecycle.Observer;
 import androidx.lifecycle.ViewModelProvider;
 
 import com.firebase.ui.auth.AuthUI;
@@ -24,7 +23,6 @@ import com.vieir4ndo.cambiocalc.models.CambioResponse;
 import com.vieir4ndo.cambiocalc.models.CambioViewModel;
 import com.vieir4ndo.cambiocalc.services.CambioRESTAPIService;
 
-import java.util.ArrayList;
 import java.util.List;
 
 import retrofit2.Call;
@@ -103,8 +101,6 @@ public class HomeActivity extends AppCompatActivity {
 
         String fromCurrency = currencyCodes[spFromCurrency.getSelectedItemPosition()];
         String toCurrency = currencyCodes[spToCurrency.getSelectedItemPosition()];
-
-        Log.i(LOG_TAG, "From: " + fromCurrency + " To: " + toCurrency);
 
         if (fromCurrency == toCurrency) {
             Toast.makeText(this, "Las monedas no pueden ser iguales", Toast.LENGTH_SHORT).show();

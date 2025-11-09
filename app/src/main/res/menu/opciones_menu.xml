@@ -4,23 +4,20 @@
 
     <item
         android:id="@+id/opcUpdateData"
-        android:title="Actualizar datos"
-        android:icon="@drawable/ic_cloud"
+        android:title="Refrescar datos"
         android:orderInCategory="100"
-        app:showAsAction="ifRoom" />
+        app:showAsAction="never" />
 
     <item
-        android:id="@+id/opcCleanData"
-        android:title="Borrar datos"
-        android:icon="@drawable/ic_delete"
-        android:orderInCategory="150"
-        app:showAsAction="ifRoom" />
+        android:id="@+id/opcConsultCloudData"
+        android:title="Consultar datos en la nube"
+        android:orderInCategory="120"
+        app:showAsAction="never" />
 
     <item
         android:id="@+id/opcLogout"
         android:title="Logout"
-        android:icon="@drawable/ic_logout"
         android:orderInCategory="200"
-        app:showAsAction="ifRoom" />
+        app:showAsAction="never" />
 
 </menu>
