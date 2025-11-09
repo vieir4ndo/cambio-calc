@@ -34,7 +34,8 @@ android:orientation="vertical">
             android:id="@+id/spinnerFrom"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:entries="@array/currencies"  />
+            android:entries="@array/currencies"
+            android:entryValues="@array/currency_codes"/>
     </LinearLayout>
 
     <LinearLayout
@@ -54,7 +55,8 @@ android:orientation="vertical">
             android:id="@+id/spinnerTo"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:entries="@array/currencies" />
+            android:entries="@array/currencies"
+            android:entryValues="@array/currency_codes" />
     </LinearLayout>
 </LinearLayout>
 
@@ -90,7 +92,7 @@ android:orientation="vertical">
     android:layout_marginTop="16dp"
     android:backgroundTint="#1E88E5"
     android:textColor="#FFFFFF"
-    android:onClick="getCambio"/>
+    android:onClick="calculateCambio"/>
 
 <!-- Resultados -->
 <LinearLayout

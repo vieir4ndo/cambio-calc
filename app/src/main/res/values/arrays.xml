@@ -6,4 +6,11 @@
         <item>Euro</item>
         <item>Libra</item>
     </string-array>
+
+    <string-array name="currency_codes">
+        <item>BRL</item>
+        <item>USD</item>
+        <item>EUR</item>
+        <item>GBP</item>
+    </string-array>
 </resources>

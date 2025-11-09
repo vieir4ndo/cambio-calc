@@ -5,12 +5,17 @@ import android.util.Log;
 import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
+import android.widget.EditText;
+import android.widget.Spinner;
+import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
+import androidx.lifecycle.Observer;
 import androidx.lifecycle.ViewModelProvider;
 
 import com.firebase.ui.auth.AuthUI;
@@ -18,6 +23,9 @@ import com.vieir4ndo.cambiocalc.models.Cambio;
 import com.vieir4ndo.cambiocalc.models.CambioResponse;
 import com.vieir4ndo.cambiocalc.models.CambioViewModel;
 import com.vieir4ndo.cambiocalc.services.CambioRESTAPIService;
+
+import java.util.ArrayList;
+import java.util.List;
 
 import retrofit2.Call;
 import retrofit2.Callback;
@@ -30,6 +38,8 @@ public class HomeActivity extends AppCompatActivity {
     public static final String API_BASE_URL = "https://economia.awesomeapi.com.br/json/";
     private CambioRESTAPIService apiService;
     CambioViewModel cambioViewModel;
+    private List<Cambio> mCachedCambios;
+
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -49,6 +59,7 @@ public class HomeActivity extends AppCompatActivity {
         apiService = retrofit.create(CambioRESTAPIService.class);
 
         cambioViewModel = new ViewModelProvider(this).get(CambioViewModel.class);
+        cambioViewModel.getAllCambios().observe(this, cambios -> mCachedCambios = cambios);
     }
 
     public void onSignOutClick() {
@@ -78,8 +89,56 @@ public class HomeActivity extends AppCompatActivity {
         return true;
     }
 
-    public void getCambio(View v) {
+    public void calculateCambio(View v) {
+        Spinner spFromCurrency = findViewById(R.id.spinnerFrom);
+        Spinner spToCurrency = findViewById(R.id.spinnerTo);
+        EditText etTargetValue = findViewById(R.id.etTargetValue);
+        EditText etTaxes = findViewById(R.id.etTaxes);
+        TextView tvCurrentTax = findViewById(R.id.tvCurrentTax);
+        TextView tvExchangedValue = findViewById(R.id.tvExchangedValue);
+        TextView tvTotalTaxes = findViewById(R.id.tvTotalTaxes);
 
+
+        String[] currencyCodes = getResources().getStringArray(R.array.currency_codes);
+
+        String fromCurrency = currencyCodes[spFromCurrency.getSelectedItemPosition()];
+        String toCurrency = currencyCodes[spToCurrency.getSelectedItemPosition()];
+
+        Log.i(LOG_TAG, "From: " + fromCurrency + " To: " + toCurrency);
+
+        if (fromCurrency == toCurrency) {
+            Toast.makeText(this, "Las monedas no pueden ser iguales", Toast.LENGTH_SHORT).show();
+            return;
+        }
+
+        if (etTargetValue.getText().toString().isEmpty()) {
+            Toast.makeText(this, "El valor a convertir no puede estar vacío", Toast.LENGTH_SHORT).show();
+            return;
+        }
+
+        var cambios = cambioViewModel.getAllCambios();
+
+        if (cambios == null){
+            Toast.makeText(this, "No hay datos de cambio disponibles. Por favor, actualice los datos.", Toast.LENGTH_SHORT).show();
+            return;
+        }
+
+        double targetValue = Double.parseDouble(etTargetValue.getText().toString());
+        double taxes = etTaxes.getText().toString().isEmpty() ? 0.0 : Double.parseDouble(etTaxes.getText().toString());
+
+        cambios.getValue().stream()
+                .filter(cambio -> cambio.getFromCurrency().equals(fromCurrency) && cambio.getToCurrency().equals(toCurrency))
+                .findFirst()
+                .ifPresentOrElse(cambio -> {
+                    double rate = cambio.getRate();
+                    double result = targetValue * rate * (1 - taxes / 100);
+                    double totalTaxes = targetValue * rate * (taxes / 100);
+                    tvCurrentTax.setText(String.format("Tasa atual: 1 %s = %.4f %s", fromCurrency, rate, toCurrency));
+                    tvExchangedValue.setText(String.format("Valor convertido: %.2f %s", result, toCurrency));
+                    tvTotalTaxes.setText(String.format("Total en tasas: %.2f %s", totalTaxes, toCurrency));
+                }, () -> {
+                    Toast.makeText(this, "No se encontró el tipo de cambio para las monedas seleccionadas.", Toast.LENGTH_SHORT).show();
+                });
     }
 
     private void updateData(){
