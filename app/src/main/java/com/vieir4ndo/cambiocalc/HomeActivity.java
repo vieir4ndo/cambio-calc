@@ -1,5 +1,6 @@
 package com.vieir4ndo.cambiocalc;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.Menu;
@@ -18,12 +19,15 @@ import androidx.core.view.WindowInsetsCompat;
 import androidx.lifecycle.ViewModelProvider;
 
 import com.firebase.ui.auth.AuthUI;
+import com.google.firebase.database.DatabaseReference;
+import com.google.firebase.database.FirebaseDatabase;
 import com.vieir4ndo.cambiocalc.models.Cambio;
+import com.vieir4ndo.cambiocalc.models.CambioItemResponse;
 import com.vieir4ndo.cambiocalc.models.CambioResponse;
 import com.vieir4ndo.cambiocalc.models.CambioViewModel;
 import com.vieir4ndo.cambiocalc.services.CambioRESTAPIService;
 
-import java.util.List;
+import java.util.Objects;
 
 import retrofit2.Call;
 import retrofit2.Callback;
@@ -36,8 +40,7 @@ public class HomeActivity extends AppCompatActivity {
     public static final String API_BASE_URL = "https://economia.awesomeapi.com.br/json/";
     private CambioRESTAPIService apiService;
     CambioViewModel cambioViewModel;
-    private List<Cambio> mCachedCambios;
-
+    private DatabaseReference mDatabase;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -57,7 +60,8 @@ public class HomeActivity extends AppCompatActivity {
         apiService = retrofit.create(CambioRESTAPIService.class);
 
         cambioViewModel = new ViewModelProvider(this).get(CambioViewModel.class);
-        cambioViewModel.getAllCambios().observe(this, cambios -> mCachedCambios = cambios);
+
+        mDatabase = FirebaseDatabase.getInstance("https://cambio-calc-default-rtdb.europe-west1.firebasedatabase.app").getReference();
     }
 
     public void onSignOutClick() {
@@ -84,6 +88,12 @@ public class HomeActivity extends AppCompatActivity {
             return true;
         }
 
+        if (item.getItemId() == R.id.opcConsultCloudData) {
+            Intent intent = new Intent(this, CambioActivity.class);
+            startActivity(intent);
+            return true;
+        }
+
         return true;
     }
 
@@ -96,13 +106,12 @@ public class HomeActivity extends AppCompatActivity {
         TextView tvExchangedValue = findViewById(R.id.tvExchangedValue);
         TextView tvTotalTaxes = findViewById(R.id.tvTotalTaxes);
 
-
         String[] currencyCodes = getResources().getStringArray(R.array.currency_codes);
 
         String fromCurrency = currencyCodes[spFromCurrency.getSelectedItemPosition()];
         String toCurrency = currencyCodes[spToCurrency.getSelectedItemPosition()];
 
-        if (fromCurrency == toCurrency) {
+        if (Objects.equals(fromCurrency, toCurrency)) {
             Toast.makeText(this, "Las monedas no pueden ser iguales", Toast.LENGTH_SHORT).show();
             return;
         }
@@ -146,21 +155,26 @@ public class HomeActivity extends AppCompatActivity {
         call_async.enqueue(new Callback<>() {
             @Override
             public void onResponse(Call<CambioResponse> call, Response<CambioResponse> response) {
-                CambioResponse cambio = response.body();
-                if (cambio != null) {
-                    Log.i(LOG_TAG, cambio.toString());
-                    cambioViewModel.insert(Cambio.fromCambioItemResponse(cambio.getUSDBRL()));
-                    cambioViewModel.insert(Cambio.fromCambioItemResponse(cambio.getUSDEUR()));
-                    cambioViewModel.insert(Cambio.fromCambioItemResponse(cambio.getUSDGBP()));
-                    cambioViewModel.insert(Cambio.fromCambioItemResponse(cambio.getBRLUSD()));
-                    cambioViewModel.insert(Cambio.fromCambioItemResponse(cambio.getBRLEUR()));
-                    cambioViewModel.insert(Cambio.fromCambioItemResponse(cambio.getBRLGBP()));
-                    cambioViewModel.insert(Cambio.fromCambioItemResponse(cambio.getEURUSD()));
-                    cambioViewModel.insert(Cambio.fromCambioItemResponse(cambio.getEURBRL()));
-                    cambioViewModel.insert(Cambio.fromCambioItemResponse(cambio.getEURGBP()));
-                    cambioViewModel.insert(Cambio.fromCambioItemResponse(cambio.getGBPEUR()));
-                    cambioViewModel.insert(Cambio.fromCambioItemResponse(cambio.getGBPUSD()));
-                    cambioViewModel.insert(Cambio.fromCambioItemResponse(cambio.getGBPBRL()));
+                CambioResponse cambioResponse = response.body();
+                if (cambioResponse != null) {
+                    Log.i(LOG_TAG, cambioResponse.toString());
+                    saveCambio(cambioResponse.getUSDBRL());
+                    saveCambio(cambioResponse.getUSDEUR());
+                    saveCambio(cambioResponse.getUSDGBP());
+
+                    saveCambio(cambioResponse.getBRLUSD());
+                    saveCambio(cambioResponse.getBRLEUR());
+                    saveCambio(cambioResponse.getBRLGBP());
+
+                    saveCambio(cambioResponse.getEURUSD());
+                    saveCambio(cambioResponse.getEURBRL());
+                    saveCambio(cambioResponse.getEURGBP());
+
+                    saveCambio(cambioResponse.getGBPEUR());
+                    saveCambio(cambioResponse.getGBPUSD());
+                    saveCambio(cambioResponse.getGBPBRL());
+
+                    Toast.makeText(HomeActivity.this, "Datos actualizados", Toast.LENGTH_SHORT).show();
                 } else {
                     Log.i(LOG_TAG, "ERROR: No se ha recibido ningún dato de cambio.");
                 }
@@ -171,5 +185,13 @@ public class HomeActivity extends AppCompatActivity {
                 Log.e(LOG_TAG, t.getMessage(), t);
             }
         });
+    }
+
+    private void saveCambio(CambioItemResponse itemResponse) {
+        if (itemResponse == null) return;
+        Cambio cambio = Cambio.fromCambioItemResponse(itemResponse);
+        var uid = cambioViewModel.insert(cambio);
+        cambio.setUid(uid);
+        mDatabase.child("cambios").push().setValue(cambio);
     }
 }

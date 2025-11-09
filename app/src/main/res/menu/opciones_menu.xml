@@ -10,7 +10,7 @@
 
     <item
         android:id="@+id/opcConsultCloudData"
-        android:title="Consultar datos en la nube"
+        android:title="Historial de Cambio"
         android:orderInCategory="120"
         app:showAsAction="never" />
 

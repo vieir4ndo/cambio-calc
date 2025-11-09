@@ -35,8 +35,8 @@ public class CambioViewModel extends AndroidViewModel {
         return mAllCambios;
     }
 
-    public void insert(Cambio cambio) {
-        mRepository.insert(cambio);
+    public long insert(Cambio cambio) {
+        return mRepository.insert(cambio);
     }
 
     public void deleteAll() {
