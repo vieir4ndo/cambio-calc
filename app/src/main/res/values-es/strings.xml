@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">CambioCalc</string>
+    <string name="tvExchangeRate">1 %s = %f %s</string>
+    <string name="logHistoryLoaded">"Historico cargado con exito. Items: "</string>
+    <string name="logFailedToLoadHistory">Fallo al cargar historico.</string>
+    <string name="toastFailedToLoadHistory">Error al cargar historico.</string>
+    <string name="toastCurrenciesCannotBeTheSame">Las monedas no pueden ser iguales</string>
+    <string name="toastTargetValueCannotBeEmpty">El valor a convertir no puede estar vacío</string>
+    <string name="toastNoExchangeDataAvailable">No hay datos de cambio disponibles. Por favor, actualice los datos.</string>
+    <string name="tvCurrentExchangeRate">Tasa actual: 1 %s = %.4f %s</string>
+    <string name="tvExchangedValue">Valor convertido: %.2f %s</string>
+    <string name="tvTotalInTaxes">Total en tasas: %.2f %s</string>
+    <string name="toastCurrencyNotFoundForOperation">No se encontró el tipo de cambio para las monedas seleccionadas.</string>
+    <string name="toastDataHasBeenUpdated">Datos actualizados</string>
+    <string name="logNoDataRetrievedFromRequest">ERROR: No se ha recibido ningún dato de cambio.</string>
+    <string name="titleExchangeHistory">Historial de Cambio</string>
+    <string name="tvNoExchangeDataAvailable">Aún no hay datos de cambio</string>
+    <string name="tvFrom">De:</string>
+    <string name="titleCambioCalc">Calculadora de Cambio</string>
+    <string name="tvTo">Para:</string>
+    <string name="tvTargetValue">Valor deseado</string>
+    <string name="tvTaxes">Tasas (%)</string>
+    <string name="btCalculate">Calcular</string>
+    <string name="tvCurrentExchangeRatePlaceHolder">Tasa actual:</string>
+    <string name="tvExchangedValuePlaceHolder">Valor convertido:</string>
+    <string name="tvTotalInTaxesPlaceHolder">Total en tasas:</string>
+    <string name="tvExchangeRatePlaceHolder">1 USD = 5.45 BRL</string>
+    <string name="tvDatePlaceHolder">14/11/2025 10:30</string>
+</resources>

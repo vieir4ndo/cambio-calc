@@ -14,7 +14,6 @@ import com.vieir4ndo.cambiocalc.R;
 import com.vieir4ndo.cambiocalc.models.Cambio;
 
 import java.text.SimpleDateFormat;
-import java.util.Date;
 import java.util.List;
 import java.util.Locale;
 
@@ -38,7 +37,7 @@ public class HistoricoAdapter extends RecyclerView.Adapter<HistoricoAdapter.Hist
     public void onBindViewHolder(@NonNull HistoricoViewHolder holder, int position) {
         Cambio cambio = cambioList.get(position);
 
-        holder.textViewCotacao.setText("1 " + cambio.getFromCurrency() + " = " + cambio.getRate() + " " + cambio.getToCurrency());
+        holder.textViewCotacao.setText(holder.itemView.getContext().getString(R.string.tvExchangeRate, cambio.getFromCurrency(), cambio.getRate(), cambio.getToCurrency()));
         holder.textViewTimestamp.setText(dateFormat.format(cambio.getDate()));
 
         switch (cambio.getFromCurrency()) {
@@ -78,14 +77,6 @@ public class HistoricoAdapter extends RecyclerView.Adapter<HistoricoAdapter.Hist
             textViewTimestamp = itemView.findViewById(R.id.txt_date);
             viewVariation = itemView.findViewById(R.id.view_variation);
             imgFlag = itemView.findViewById(R.id.img_flag);
-        }
-
-        public void bind(Cambio cambio) {
-            String cotacao = "1 " + cambio.getFromCurrency() + " = " + cambio.getRate() + " " + cambio.getToCurrency();
-            textViewCotacao.setText(cotacao);
-
-            Date date = new Date(cambio.getDate());
-            textViewTimestamp.setText(dateFormat.format(date));
         }
     }
 }

@@ -39,6 +39,7 @@ import retrofit2.converter.gson.GsonConverterFactory;
 public class HomeActivity extends AppCompatActivity {
     public final static String LOG_TAG = "Vieir4ndo";
     public static final String API_BASE_URL = "https://economia.awesomeapi.com.br/json/";
+    public static final String FIREBASE_DB_URL = "https://cambio-calc-default-rtdb.europe-west1.firebasedatabase.app";
     private CambioRESTAPIService apiService;
     CambioViewModel cambioViewModel;
     private DatabaseReference mDatabase;
@@ -64,11 +65,10 @@ public class HomeActivity extends AppCompatActivity {
         cambioViewModel = new ViewModelProvider(this).get(CambioViewModel.class);
         cambioViewModel.getAllCambios().observe(this, cambios -> mCachedCambios = cambios);
 
-        mDatabase = FirebaseDatabase.getInstance("https://cambio-calc-default-rtdb.europe-west1.firebasedatabase.app").getReference();
+        mDatabase = FirebaseDatabase.getInstance(FIREBASE_DB_URL).getReference();
     }
 
     public void onSignOutClick() {
-        Log.i(LOG_TAG, "onSignOutClick()");
         AuthUI.getInstance()
                 .signOut(this);
         finish();
@@ -115,17 +115,17 @@ public class HomeActivity extends AppCompatActivity {
         String toCurrency = currencyCodes[spToCurrency.getSelectedItemPosition()];
 
         if (Objects.equals(fromCurrency, toCurrency)) {
-            Toast.makeText(this, "Las monedas no pueden ser iguales", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, R.string.toastCurrenciesCannotBeTheSame, Toast.LENGTH_SHORT).show();
             return;
         }
 
         if (etTargetValue.getText().toString().isEmpty()) {
-            Toast.makeText(this, "El valor a convertir no puede estar vacío", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, R.string.toastTargetValueCannotBeEmpty, Toast.LENGTH_SHORT).show();
             return;
         }
 
         if (mCachedCambios == null || mCachedCambios.isEmpty()) {
-            Toast.makeText(this, "No hay datos de cambio disponibles. Por favor, actualice los datos.", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, R.string.toastNoExchangeDataAvailable, Toast.LENGTH_SHORT).show();
             return;
         }
 
@@ -139,11 +139,11 @@ public class HomeActivity extends AppCompatActivity {
                     double rate = cambio.getRate();
                     double result = targetValue * rate * (1 - taxes / 100);
                     double totalTaxes = targetValue * rate * (taxes / 100);
-                    tvCurrentTax.setText(String.format("Tasa atual: 1 %s = %.4f %s", fromCurrency, rate, toCurrency));
-                    tvExchangedValue.setText(String.format("Valor convertido: %.2f %s", result, toCurrency));
-                    tvTotalTaxes.setText(String.format("Total en tasas: %.2f %s", totalTaxes, toCurrency));
+                    tvCurrentTax.setText(String.format(getString(R.string.tvCurrentExchangeRate), fromCurrency, rate, toCurrency));
+                    tvExchangedValue.setText(String.format(getString(R.string.tvExchangedValue), result, toCurrency));
+                    tvTotalTaxes.setText(String.format(getString(R.string.tvTotalInTaxes), totalTaxes, toCurrency));
                 }, () -> {
-                    Toast.makeText(this, "No se encontró el tipo de cambio para las monedas seleccionadas.", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(this, R.string.toastCurrencyNotFoundForOperation, Toast.LENGTH_SHORT).show();
                 });
     }
 
@@ -175,9 +175,9 @@ public class HomeActivity extends AppCompatActivity {
                     saveCambio(cambioResponse.getGBPUSD());
                     saveCambio(cambioResponse.getGBPBRL());
 
-                    Toast.makeText(HomeActivity.this, "Datos actualizados", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(HomeActivity.this, R.string.toastDataHasBeenUpdated, Toast.LENGTH_SHORT).show();
                 } else {
-                    Log.i(LOG_TAG, "ERROR: No se ha recibido ningún dato de cambio.");
+                    Log.i(LOG_TAG, getString(R.string.logNoDataRetrievedFromRequest));
                 }
             }
 

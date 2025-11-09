@@ -30,6 +30,7 @@ android {
     defaultConfig {
         resConfigs "en"
         resConfigs "es"
+        resConfigs "pt"
     }
 
     compileOptions {

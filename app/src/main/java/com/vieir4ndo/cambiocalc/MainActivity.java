@@ -61,14 +61,12 @@ public class MainActivity extends AppCompatActivity {
                 String name = user.getDisplayName();
                 CharSequence email = user.getEmail();
 
-                Log.i(LOG_TAG, "onSignInResult() Firebase User: " + name + " " + email);
                 Intent intent = new Intent(this, HomeActivity.class);
                 startActivity(intent);
                 finish();
             }
         } else {
-            Log.i(LOG_TAG, "onSignInResult() CANCELED:");
-            Log.i(LOG_TAG, "ERROR: " + identityProvider_response.getError().getMessage());
+            Log.e(LOG_TAG, identityProvider_response.getError().getMessage());
             finish();
         }
     }

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">CambioCalc</string>
+    <string name="tvExchangeRate">1 %s = %f %s</string>
+    <string name="logHistoryLoaded">Histórico carregado com sucesso. Itens: </string>
+    <string name="logFailedToLoadHistory">Falha ao carregar histórico.</string>
+    <string name="toastFailedToLoadHistory">Erro ao carregar histórico.</string>
+    <string name="toastCurrenciesCannotBeTheSame">As moedas não podem ser iguais</string>
+    <string name="toastTargetValueCannotBeEmpty">O valor a converter não pode estar vazio</string>
+    <string name="toastNoExchangeDataAvailable">Não há dados de câmbio disponíveis. Por favor, atualize os dados.</string>
+    <string name="tvCurrentExchangeRate">Taxa atual: 1 %s = %.4f %s</string>
+    <string name="tvExchangedValue">Valor convertido: %.2f %s</string>
+    <string name="tvTotalInTaxes">Total em taxas: %.2f %s</string>
+    <string name="toastCurrencyNotFoundForOperation">Não foi encontrado o câmbio para as moedas selecionadas.</string>
+    <string name="toastDataHasBeenUpdated">Dados atualizados</string>
+    <string name="logNoDataRetrievedFromRequest">ERRO: Nenhum dado de câmbio recebido.</string>
+    <string name="titleExchangeHistory">Histórico de Câmbio</string>
+    <string name="tvNoExchangeDataAvailable">Ainda não há dados de câmbio</string>
+    <string name="tvFrom">De:</string>
+    <string name="titleCambioCalc">Calculadora de Câmbio</string>
+    <string name="tvTo">Para:</string>
+    <string name="tvTargetValue">Valor desejado</string>
+    <string name="tvTaxes">Taxas (%)</string>
+    <string name="btCalculate">Calcular</string>
+    <string name="tvCurrentExchangeRatePlaceHolder">Taxa atual:</string>
+    <string name="tvExchangedValuePlaceHolder">Valor convertido:</string>
+    <string name="tvTotalInTaxesPlaceHolder">Total em taxas:</string>
+    <string name="tvExchangeRatePlaceHolder">1 USD = 5,45 BRL</string>
+    <string name="tvDatePlaceHolder">14/11/2025 10:30</string>
+</resources>

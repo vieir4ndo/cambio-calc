@@ -27,6 +27,7 @@ import java.util.List;
 
 public class CambioActivity extends AppCompatActivity {
     private static final String LOG_TAG = "Vieir4ndo";
+    private static final String FIREBASE_DB_URL = "https://cambio-calc-default-rtdb.europe-west1.firebasedatabase.app";
     private RecyclerView recyclerView;
     private HistoricoAdapter adapter;
     private DatabaseReference mDatabase;
@@ -44,7 +45,7 @@ public class CambioActivity extends AppCompatActivity {
             return insets;
         });
         textViewEmpty = findViewById(R.id.textViewEmpty);
-        mDatabase = FirebaseDatabase.getInstance("https://cambio-calc-default-rtdb.europe-west1.firebasedatabase.app").getReference("cambios");
+        mDatabase = FirebaseDatabase.getInstance(FIREBASE_DB_URL).getReference("cambios");
 
         setupRecyclerView();
 
@@ -79,14 +80,14 @@ public class CambioActivity extends AppCompatActivity {
                     recyclerView.setVisibility(RecyclerView.VISIBLE);
                     Collections.reverse(historicoList);
                     adapter.notifyDataSetChanged();
-                    Log.i(LOG_TAG, "Histórico carregado com sucesso. Itens: " + historicoList.size());
+                    Log.i(LOG_TAG, getString(R.string.logHistoryLoaded) + historicoList.size());
                 }
             }
 
             @Override
             public void onCancelled(@NonNull DatabaseError databaseError) {
-                Log.w(LOG_TAG, "Falha ao carregar histórico.", databaseError.toException());
-                Toast.makeText(CambioActivity.this, "Erro ao carregar histórico.", Toast.LENGTH_SHORT).show();
+                Log.w(LOG_TAG, getString(R.string.logFailedToLoadHistory), databaseError.toException());
+                Toast.makeText(CambioActivity.this, R.string.toastFailedToLoadHistory, Toast.LENGTH_SHORT).show();
             }
         };
 

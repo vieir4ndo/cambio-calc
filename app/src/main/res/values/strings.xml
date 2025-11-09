@@ -1,3 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">CambioCalc</string>
+    <string name="tvExchangeRate">1 %s = %f %s</string>
+    <string name="logHistoryLoaded">History loaded successfully. Items: </string>
+    <string name="logFailedToLoadHistory">Failed to load history.</string>
+    <string name="toastFailedToLoadHistory">Error loading history.</string>
+    <string name="toastCurrenciesCannotBeTheSame">Currencies cannot be the same</string>
+    <string name="toastTargetValueCannotBeEmpty">The value to convert cannot be empty</string>
+    <string name="toastNoExchangeDataAvailable">No exchange data available. Please update the data.</string>
+    <string name="tvCurrentExchangeRate">Current rate: 1 %s = %.4f %s</string>
+    <string name="tvExchangedValue">Converted value: %.2f %s</string>
+    <string name="tvTotalInTaxes">Total in fees: %.2f %s</string>
+    <string name="toastCurrencyNotFoundForOperation">No exchange rate found for the selected currencies.</string>
+    <string name="toastDataHasBeenUpdated">Data updated</string>
+    <string name="logNoDataRetrievedFromRequest">ERROR: No exchange data received.</string>
+    <string name="titleExchangeHistory">Exchange History</string>
+    <string name="tvNoExchangeDataAvailable">No exchange data available yet</string>
+    <string name="tvFrom">From:</string>
+    <string name="titleCambioCalc">Exchange Calculator</string>
+    <string name="tvTo">To:</string>
+    <string name="tvTargetValue">Target value</string>
+    <string name="tvTaxes">Fees (%)</string>
+    <string name="btCalculate">Calculate</string>
+    <string name="tvCurrentExchangeRatePlaceHolder">Current rate:</string>
+    <string name="tvExchangedValuePlaceHolder">Converted value:</string>
+    <string name="tvTotalInTaxesPlaceHolder">Total in fees:</string>
+    <string name="tvExchangeRatePlaceHolder">1 USD = 5.45 BRL</string>
+    <string name="tvDatePlaceHolder">11/14/2025 10:30</string>
 </resources>

@@ -33,7 +33,7 @@
                 android:id="@+id/txt_title"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="1 USD = 5.45 BRL"
+                android:text="@string/tvExchangeRatePlaceHolder"
                 android:textSize="18sp"
                 android:textStyle="bold"
                 android:textColor="#333333" />
@@ -42,7 +42,7 @@
                 android:id="@+id/txt_date"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="14/11/2025 10:30"
+                android:text="@string/tvDatePlaceHolder"
                 android:textSize="14sp"
                 android:textColor="#777777" />
         </LinearLayout>
