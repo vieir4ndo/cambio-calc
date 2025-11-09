@@ -37,13 +37,16 @@ public class MainActivity extends AppCompatActivity {
         });
 
         List<AuthUI.IdpConfig> authProviders = List.of(
-                new AuthUI.IdpConfig.EmailBuilder().build());
+                new AuthUI.IdpConfig.EmailBuilder().build(),
+                new AuthUI.IdpConfig.GoogleBuilder().build(),
+                new AuthUI.IdpConfig.AppleBuilder().build());
 
         Intent signInIntent = AuthUI.getInstance()
                 .createSignInIntentBuilder()
                 .setCredentialManagerEnabled(false)
                 .setAvailableProviders(authProviders)
-                .setTheme(R.style.Theme_CambioCalc)
+                .setTheme(R.style.Theme_CambioCalc_FBLogin)
+                .setLogo(R.drawable.ic_logo)
                 .build();
         signInLauncher.launch(signInIntent);
     }

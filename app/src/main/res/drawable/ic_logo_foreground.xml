@@ -1,0 +1,38 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="256"
+    android:viewportHeight="256">
+
+    <!-- background card -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M8,8 h240 a24,24 0 0 1 24,24 v192 a24,24 0 0 1 -24,24 h-240 a24,24 0 0 1 -24,-24 v-192 a24,24 0 0 1 24,-24 z"/>
+
+    <!-- coin (solid color, gradient removed) -->
+    <path
+        android:fillColor="#2563EB"
+        android:pathData="M128,52 a76,76 0 1,1 0,152 a76,76 0 1,1 0,-152"/>
+
+    <!-- circular C-arrow stroke -->
+    <path
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="12"
+        android:strokeLineCap="round"
+        android:fillColor="@android:color/transparent"
+        android:pathData="M176,116 a48,48 0 1,0 0,24"/>
+
+    <!-- currency bars -->
+    <path
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="10"
+        android:strokeLineCap="round"
+        android:fillColor="@android:color/transparent"
+        android:pathData="M98,116 h60"/>
+    <path
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="10"
+        android:strokeLineCap="round"
+        android:fillColor="@android:color/transparent"
+        android:pathData="M98,140 h60"/>
+</vector>
