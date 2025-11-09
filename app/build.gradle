@@ -1,6 +1,5 @@
 plugins {
     alias(libs.plugins.android.application)
-    // Add the Google services Gradle plugin
     alias(libs.plugins.google.gms.google.services)
 }
 
@@ -47,11 +46,12 @@ dependencies {
     testImplementation libs.junit
     androidTestImplementation libs.ext.junit
     androidTestImplementation libs.espresso.core
-
-    // Import the Firebase BoM
     implementation platform(libs.firebase.bom)
-    // Firebase Auth
     implementation libs.firebase.auth
-    // https://github.com/firebase/FirebaseUI-Android/tree/master/auth
-    implementation 'com.firebaseui:firebase-ui-auth:9.0.0'
+    implementation libs.firebase.ui.auth
+    implementation libs.retrofit
+    implementation libs.converter.gson
+    implementation libs.gson
+    implementation libs.logging.interceptor
+    implementation libs.javax.annotation
 }
